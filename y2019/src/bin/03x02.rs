@@ -1,17 +1,8 @@
 #![allow(unused)]
-use std::{
-    collections::{HashMap, HashSet},
-    fs,
-};
-use utils::bench;
+use std::collections::{HashMap, HashSet};
+use utils::solve_puzzle;
 
-fn main() {
-    let input = include_str!("../../../puzzle_data/2019/03.txt");
-    let out = invoke(input);
-    println!("{out}");
-    //bench(invoke, input);
-}
-
+#[solve_puzzle("puzzle_data/2019/03.txt")]
 fn invoke(input: &str) -> String {
     let mut grid: HashMap<(i64, i64), [u64; 2]> = HashMap::new();
 

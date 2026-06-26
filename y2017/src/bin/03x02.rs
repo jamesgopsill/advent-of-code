@@ -1,13 +1,7 @@
-use std::{collections::HashMap, fs};
-use utils::bench;
+use std::collections::HashMap;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/03.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2017/03.txt")]
 fn invoke(input: &str) -> String {
     let inp = input.trim().parse::<u64>().unwrap();
     let mut map: HashMap<(i64, i64), u64> = HashMap::new();

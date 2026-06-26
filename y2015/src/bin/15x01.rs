@@ -1,15 +1,7 @@
 use itertools::Itertools;
+use utils::solve_puzzle;
 
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/15.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2015/15.txt")]
 fn invoke(input: &str) -> String {
     let mut max = 0;
     let mut ingredient_stats: Vec<Vec<i32>> = vec![];

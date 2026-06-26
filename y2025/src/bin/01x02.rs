@@ -1,12 +1,6 @@
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = include_str!("../../../puzzle_data/2025/01.txt").trim();
-    let out = invoke(input);
-    println!("{out}");
-    bench(invoke, input);
-}
-
+#[solve_puzzle("puzzle_data/2025/01.txt")]
 fn invoke(input: &str) -> String {
     // Initialise our password and position
     let mut pwd: i32 = 0;

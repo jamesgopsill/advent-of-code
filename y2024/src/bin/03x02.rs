@@ -1,15 +1,7 @@
 use regex::Regex;
+use utils::solve_puzzle;
 
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/03.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/03.txt")]
 fn invoke(input: &str) -> String {
     let re = Regex::new(r"do\(\)|mul\(([\d]{1,3}),([\d]{1,3})\)|don\'t\(\)").unwrap();
     let instructions = re.captures_iter(input);

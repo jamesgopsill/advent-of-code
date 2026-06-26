@@ -1,15 +1,7 @@
 use std::{collections::HashSet, mem::swap};
+use utils::solve_puzzle;
 
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/10.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/10.txt")]
 fn invoke(input: &str) -> String {
     let mut map: Vec<Vec<u32>> = vec![];
     for lines in input.lines() {

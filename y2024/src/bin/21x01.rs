@@ -1,20 +1,13 @@
 use itertools::Itertools;
 use regex::Regex;
 use std::collections::HashMap;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
 // TODO: expand the options for the commands
 // as there may be more optimum sequences of commands
 // itertools permutations.
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/21.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/21.txt")]
 fn invoke(input: &str) -> String {
     let re = Regex::new(r"\d+").unwrap();
     let mut codes: Vec<(u32, Vec<char>)> = vec![];

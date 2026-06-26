@@ -1,17 +1,8 @@
-use std::collections::HashMap;
-
 use regex::Regex;
+use std::collections::HashMap;
+use utils::solve_puzzle;
 
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/16.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2015/16.txt")]
 fn invoke(input: &str) -> String {
     let mut tape: HashMap<&str, u32> = HashMap::new();
     tape.insert("children", 3);

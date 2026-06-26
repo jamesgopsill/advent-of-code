@@ -1,14 +1,7 @@
 use std::collections::HashSet;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/03.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2015/03.txt")]
 pub fn invoke(input: &str) -> String {
     let mut santa = Santa::new();
     let mut robo_santa = Santa::new();

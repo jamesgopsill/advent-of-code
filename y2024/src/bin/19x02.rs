@@ -1,14 +1,7 @@
+use utils::solve_puzzle;
+
 // Not Working. Will take forever at the moment.
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/19.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/19.txt")]
 fn invoke(input: &str) -> String {
     let mut lines = input.lines();
     // Get the stripes

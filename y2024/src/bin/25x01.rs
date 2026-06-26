@@ -1,14 +1,7 @@
-use std::fs;
 use std::iter::zip;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/25.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/25.txt")]
 fn invoke(input: &str) -> String {
     let mut keys: Vec<[i8; 5]> = vec![];
     let mut locks: Vec<[i8; 5]> = vec![];

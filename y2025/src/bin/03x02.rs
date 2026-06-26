@@ -1,9 +1,6 @@
-fn main() {
-    let input = include_str!("../../../puzzle_data/2025/03.txt").trim();
-    let out = invoke(input);
-    println!("{out}");
-}
+use utils::solve_puzzle;
 
+#[solve_puzzle("puzzle_data/2025/03.txt")]
 fn invoke(input: &str) -> String {
     let mut sum: u64 = 0;
     let lines = input.lines();

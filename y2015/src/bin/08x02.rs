@@ -1,14 +1,7 @@
 use regex::Regex;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/08.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2015/08.txt")]
 fn invoke(input: &str) -> String {
     let mut encoded_total: u32 = 0;
     let mut original_total: u32 = 0;

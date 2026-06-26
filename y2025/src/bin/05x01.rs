@@ -1,9 +1,6 @@
-fn main() {
-    let input = include_str!("../../../puzzle_data/2025/05.txt").trim();
-    let out = invoke(input);
-    println!("{out}");
-}
+use utils::solve_puzzle;
 
+#[solve_puzzle("puzzle_data/2025/05.txt")]
 fn invoke(input: &str) -> String {
     let mut lines = input.lines();
     let mut ranges: Vec<(u64, u64)> = Vec::new();

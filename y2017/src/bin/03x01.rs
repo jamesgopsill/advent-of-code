@@ -1,13 +1,6 @@
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/03.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2017/03.txt")]
 fn invoke(input: &str) -> String {
     let x = input.trim().parse::<f64>().unwrap();
     let rn = (x.sqrt().ceil() / 2.0).floor();

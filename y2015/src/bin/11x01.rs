@@ -1,13 +1,11 @@
 use regex::Regex;
 use std::fs;
 use std::sync::LazyLock;
-use utils::bench_val;
 
 fn main() {
     let input = fs::read_to_string("puzzle_data/2015/11.txt").unwrap();
     let out = invoke(&input, 25);
     println!("{out}");
-    bench_val(invoke, &input, 25);
 }
 
 fn invoke(input: &str, n: u64) -> String {

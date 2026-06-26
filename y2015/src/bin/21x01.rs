@@ -1,17 +1,9 @@
 use itertools::Itertools;
 use strum::IntoEnumIterator;
 use strum_macros::EnumIter;
+use utils::solve_puzzle;
 
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/21.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2015/21.txt")]
 fn invoke(_: &str) -> String {
     let mut boss = Boss::new(8, 1, 104);
 

@@ -1,9 +1,6 @@
-fn main() {
-    let input = include_str!("../../../puzzle_data/2025/06.txt").trim();
-    let out = invoke(input);
-    println!("{out}");
-}
+use utils::solve_puzzle;
 
+#[solve_puzzle("puzzle_data/2025/06.txt")]
 fn invoke(input: &str) -> String {
     let mut operation: Vec<char> = Vec::new();
     let mut calcs: Vec<u64> = Vec::new();
@@ -44,8 +41,8 @@ mod tests {
 
     #[test]
     fn test_a() {
-        let input = "123 328  51 64 
- 45 64  387 23 
+        let input = "123 328  51 64
+ 45 64  387 23
   6 98  215 314
 *   +   *   +";
         let result = invoke(input);

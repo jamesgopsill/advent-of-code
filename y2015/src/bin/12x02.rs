@@ -1,16 +1,9 @@
 use regex::Regex;
-use std::fs;
 use std::sync::LazyLock;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/12.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
+use utils::solve_puzzle;
 
 // TODO: arrays red catching me out I think.
+#[solve_puzzle("puzzle_data/2015/12.txt")]
 fn invoke(input: &str) -> String {
     //let mut sum: i32 = 0;
     let curlies_re = Regex::new(r#"\{[\w\"\[\]:,-]+\}"#).unwrap();

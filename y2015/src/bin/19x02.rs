@@ -2,18 +2,10 @@ use std::{
     collections::{HashMap, HashSet},
     mem::swap,
 };
-
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/19.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
+use utils::solve_puzzle;
 
 // Too computationally intensive.
+#[solve_puzzle("puzzle_data/2015/19.txt")]
 pub fn invoke(input: &str) -> String {
     let mut lines: Vec<&str> = input.lines().collect();
     let mut many_to_one: HashMap<&str, &str> = HashMap::new();

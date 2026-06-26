@@ -1,45 +1,7 @@
 use itertools::Itertools;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = include_str!("../../../puzzle_data/2025/10.txt").trim();
-    let out = invoke(input);
-    println!("{out}");
-}
-
-pub struct Machine {
-    indicator: Vec<bool>,
-    btns: Vec<Vec<usize>>,
-}
-
-impl Machine {
-    fn minimum_on_sequence(&self) -> usize {
-        let mut presses = 0;
-        loop {
-            presses += 1;
-            let combinations = self.btns.iter().combinations(presses);
-            for sequence in combinations {
-                let mut lights = vec![false; self.indicator.len()];
-                for press in sequence {
-                    for indicator in press {
-                        lights[*indicator] = !lights[*indicator];
-                    }
-                }
-                // Check if the lights match
-                let mut found = true;
-                for (l1, l2) in self.indicator.iter().zip(lights) {
-                    if *l1 != l2 {
-                        found = false;
-                        break;
-                    }
-                }
-                if found {
-                    return presses;
-                }
-            }
-        }
-    }
-}
-
+#[solve_puzzle("puzzle_data/2025/10.txt")]
 fn invoke(input: &str) -> String {
     // TODO: Pass the results
     let mut total = 0;
@@ -75,6 +37,40 @@ fn invoke(input: &str) -> String {
         total += presses;
     }
     total.to_string()
+}
+
+pub struct Machine {
+    indicator: Vec<bool>,
+    btns: Vec<Vec<usize>>,
+}
+
+impl Machine {
+    fn minimum_on_sequence(&self) -> usize {
+        let mut presses = 0;
+        loop {
+            presses += 1;
+            let combinations = self.btns.iter().combinations(presses);
+            for sequence in combinations {
+                let mut lights = vec![false; self.indicator.len()];
+                for press in sequence {
+                    for indicator in press {
+                        lights[*indicator] = !lights[*indicator];
+                    }
+                }
+                // Check if the lights match
+                let mut found = true;
+                for (l1, l2) in self.indicator.iter().zip(lights) {
+                    if *l1 != l2 {
+                        found = false;
+                        break;
+                    }
+                }
+                if found {
+                    return presses;
+                }
+            }
+        }
+    }
 }
 
 #[cfg(test)]

@@ -1,15 +1,8 @@
 use regex::Regex;
 use std::collections::HashMap;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/08.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2023/08.txt")]
 fn invoke(input: &str) -> String {
     let mut lines = input.lines();
     let instructions = lines.next().unwrap();

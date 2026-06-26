@@ -1,17 +1,6 @@
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/05.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
-fn to_i32(v: &str) -> i32 {
-    v.parse::<i32>().unwrap()
-}
-
+#[solve_puzzle("puzzle_data/2017/05.txt")]
 fn invoke(input: &str) -> String {
     let mut jumps: Vec<i32> = input.lines().map(to_i32).collect();
     let n = (jumps.len() - 1) as i32;
@@ -30,6 +19,9 @@ fn invoke(input: &str) -> String {
     }
 
     steps.to_string()
+}
+fn to_i32(v: &str) -> i32 {
+    v.parse::<i32>().unwrap()
 }
 
 #[cfg(test)]

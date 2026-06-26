@@ -1,20 +1,7 @@
 use regex::Regex;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/02.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
-struct Game {
-    r: u32,
-    g: u32,
-    b: u32,
-}
-
+#[solve_puzzle("puzzle_data/2023/02.txt")]
 fn invoke(input: &str) -> String {
     let mut out: u32 = 0;
 
@@ -52,6 +39,12 @@ fn invoke(input: &str) -> String {
         out += game.r * game.g * game.b;
     }
     out.to_string()
+}
+
+struct Game {
+    r: u32,
+    g: u32,
+    b: u32,
 }
 
 #[cfg(test)]

@@ -1,15 +1,8 @@
 use core::panic;
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/10.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
+use utils::solve_puzzle;
 
 // TODO: Not FINISHED
+#[solve_puzzle("puzzle_data/2023/10.txt")]
 fn invoke(input: &str) -> String {
     let lines: Vec<&str> = input.lines().collect();
     let mut map: Vec<Vec<char>> = vec![];

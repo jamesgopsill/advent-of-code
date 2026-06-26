@@ -1,14 +1,7 @@
 use regex::Regex;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/03.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2023/03.txt")]
 fn invoke(schematic: &str) -> String {
     let mut sum: i32 = 0;
     let row_length = schematic.find("\n").unwrap() as i32;

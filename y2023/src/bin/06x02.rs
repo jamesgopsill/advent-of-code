@@ -1,14 +1,7 @@
 use regex::Regex;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/06.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2023/06.txt")]
 fn invoke(input: &str) -> String {
     let numbers_re = Regex::new(r"[\d\s]+").unwrap();
     let lines: Vec<&str> = input.lines().collect();

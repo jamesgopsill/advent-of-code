@@ -1,11 +1,7 @@
 use std::collections::{HashMap, VecDeque};
+use utils::solve_puzzle;
 
-fn main() {
-    let input = include_str!("../../../puzzle_data/2025/11.txt").trim();
-    let out = invoke(input);
-    println!("{out}");
-}
-
+#[solve_puzzle("puzzle_data/2025/11.txt")]
 fn invoke(input: &str) -> String {
     let mut graph: HashMap<String, Vec<String>> = HashMap::new();
     for line in input.lines() {

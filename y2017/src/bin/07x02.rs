@@ -1,19 +1,9 @@
 use itertools::Itertools;
-use std::{
-    collections::{HashMap, HashSet},
-    fs,
-};
-//use utils::bench;
+use std::collections::{HashMap, HashSet};
+use utils::solve_puzzle;
 
 // ###############
 // TOFINISH.
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/07.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    //bench(invoke, &input);
-}
 
 #[derive(Debug)]
 pub struct Program<'a> {
@@ -93,6 +83,7 @@ pub enum TowerError {
     NoRootFound,
 }
 
+#[solve_puzzle("puzzle_data/2017/07.txt")]
 fn invoke(input: &str) -> String {
     let mut tower = Tower::default();
 

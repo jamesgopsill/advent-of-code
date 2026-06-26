@@ -1,11 +1,6 @@
-fn main() {
-    let input = include_str!("../../../puzzle_data/2025/09.txt").trim();
-    let out = invoke(input);
-    println!("{out}");
-}
+use utils::solve_puzzle;
 
-pub struct Corner(u64, u64);
-
+#[solve_puzzle("puzzle_data/2025/01.txt")]
 fn invoke(input: &str) -> String {
     let mut corners: Vec<Corner> = Vec::new();
     for line in input.lines() {
@@ -30,6 +25,8 @@ fn invoke(input: &str) -> String {
 
     largest.to_string()
 }
+
+pub struct Corner(u64, u64);
 
 #[cfg(test)]
 mod tests {

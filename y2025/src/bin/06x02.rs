@@ -1,9 +1,4 @@
-fn main() {
-    // Note. make sure there is no last return value;
-    let input = include_str!("../../../puzzle_data/2025/06.txt");
-    let out = invoke(input);
-    println!("{out}"); // 9434900032651
-}
+use utils::solve_puzzle;
 
 #[derive(Debug)]
 pub enum OpCode {
@@ -24,6 +19,7 @@ impl Op {
     }
 }
 
+#[solve_puzzle("puzzle_data/2025/06.txt")]
 fn invoke(input: &str) -> String {
     let mut lines: Vec<String> = input.lines().map(String::from).collect();
     let ops_line = lines.pop().expect("There should be a line");
@@ -118,8 +114,8 @@ mod tests {
 
     #[test]
     fn test_a() {
-        let input = "123 328  51 64 
- 45 64  387 23 
+        let input = "123 328  51 64
+ 45 64  387 23
   6 98  215 314
 *   +   *   +  ";
         let result = invoke(input);

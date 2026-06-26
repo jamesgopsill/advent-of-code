@@ -1,13 +1,7 @@
-use std::{collections::HashSet, fs};
-use utils::bench;
+use std::collections::HashSet;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/04.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2017/04.txt")]
 fn invoke(input: &str) -> String {
     let passphrases = input.lines();
     let mut count = 0;

@@ -1,14 +1,7 @@
 use regex::{Captures, Regex};
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2018/03.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2017/03.txt")]
 fn invoke(input: &str) -> String {
     // define the regex to identify all the numbers on a line.
     let re = Regex::new(r"(\d+)").unwrap();

@@ -1,17 +1,7 @@
-use std::{collections::HashMap, fs};
-use utils::bench;
+use std::collections::HashMap;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/06.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
-fn to_u32(v: &str) -> u32 {
-    v.parse::<u32>().unwrap()
-}
-
+#[solve_puzzle("puzzle_data/2017/01.txt")]
 fn invoke(input: &str) -> String {
     let mut memory_banks: Vec<u32> = input.split_whitespace().map(to_u32).collect();
     let n_banks = memory_banks.len();
@@ -48,6 +38,10 @@ fn invoke(input: &str) -> String {
         }
         configurations.insert(memory_banks.clone(), cycles);
     }
+}
+
+fn to_u32(v: &str) -> u32 {
+    v.parse::<u32>().unwrap()
 }
 
 #[cfg(test)]

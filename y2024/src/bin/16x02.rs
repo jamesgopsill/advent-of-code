@@ -1,16 +1,9 @@
 use std::vec;
+use utils::solve_puzzle;
 
 // Not working on main puzzle.
-use std::fs;
-use utils::bench;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/16.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/16.txt")]
 fn invoke(input: &str) -> String {
     let mut m: Vec<Vec<(char, u64)>> = vec![];
     for row in input.lines() {

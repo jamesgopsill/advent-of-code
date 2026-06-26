@@ -1,30 +1,8 @@
 use itertools::Itertools;
-use std::{collections::HashMap, fs};
-use utils::bench;
+use std::collections::HashMap;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/07.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
-pub struct Program<'a> {
-    name: &'a str,
-    parent: &'a str,
-    children: Vec<&'a str>,
-}
-
-impl<'a> Program<'a> {
-    pub fn new(name: &'a str) -> Self {
-        Self {
-            name,
-            parent: "",
-            children: vec![],
-        }
-    }
-}
-
+#[solve_puzzle("puzzle_data/2017/07.txt")]
 fn invoke(input: &str) -> String {
     let mut tower: HashMap<&str, Program> = HashMap::new();
 
@@ -72,6 +50,22 @@ fn invoke(input: &str) -> String {
     }
 
     "".to_string()
+}
+
+pub struct Program<'a> {
+    name: &'a str,
+    parent: &'a str,
+    children: Vec<&'a str>,
+}
+
+impl<'a> Program<'a> {
+    pub fn new(name: &'a str) -> Self {
+        Self {
+            name,
+            parent: "",
+            children: vec![],
+        }
+    }
 }
 
 #[cfg(test)]

@@ -1,19 +1,8 @@
 use regex::Regex;
 use std::collections::HashMap;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/09.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
-type Location = String;
-type Distance = u32;
-type RouteMap = HashMap<Location, HashMap<Location, Distance>>;
-
+#[solve_puzzle("puzzle_data/2015/09.txt")]
 fn invoke(input: &str) -> String {
     let re = Regex::new(r"(\w+)\sto\s(\w+)\s=\s(\d+)").unwrap();
     let mut route_map: RouteMap = HashMap::new();
@@ -63,6 +52,10 @@ fn invoke(input: &str) -> String {
     }
     max_dist.to_string()
 }
+
+type Location = String;
+type Distance = u32;
+type RouteMap = HashMap<Location, HashMap<Location, Distance>>;
 
 fn traverse(
     routes: Vec<(Vec<String>, u32)>,

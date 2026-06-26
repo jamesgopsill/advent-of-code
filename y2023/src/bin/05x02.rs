@@ -1,21 +1,7 @@
 use regex::Regex;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/05.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
-#[derive(Clone, Debug)]
-struct MapRange {
-    from_lower: u64,
-    from_upper: u64,
-    to_lower: u64,
-}
-
+#[solve_puzzle("puzzle_data/2023/05.txt")]
 fn invoke(input: &str) -> String {
     let lines: Vec<&str> = input.lines().collect();
 
@@ -73,6 +59,13 @@ fn invoke(input: &str) -> String {
     }
 
     loc.to_string()
+}
+
+#[derive(Clone, Debug)]
+struct MapRange {
+    from_lower: u64,
+    from_upper: u64,
+    to_lower: u64,
 }
 
 #[cfg(test)]

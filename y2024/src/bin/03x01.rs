@@ -1,14 +1,7 @@
 use regex::Regex;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/03.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/03.txt")]
 fn invoke(input: &str) -> String {
     let re = Regex::new(r"mul\(([\d]{1,3}),([\d]{1,3})\)").unwrap();
     let caps = re.captures_iter(input);

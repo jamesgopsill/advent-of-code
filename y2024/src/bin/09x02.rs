@@ -1,13 +1,6 @@
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/09.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/09.txt")]
 fn invoke(input: &str) -> String {
     let mut disk: Vec<Block> = vec![];
     let mut fid: u64 = 0;

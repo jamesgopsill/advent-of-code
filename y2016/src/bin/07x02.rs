@@ -1,16 +1,9 @@
 use itertools::Itertools;
 use regex::Regex;
 use std::collections::HashSet;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2016/07.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2016/07.txt")]
 fn invoke(input: &str) -> String {
     // Create all the aba, aca patterns re
     // due to no overlapping check limit of regex.

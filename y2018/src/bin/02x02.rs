@@ -1,13 +1,6 @@
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2018/02.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2017/02.txt")]
 fn invoke(input: &str) -> String {
     for a in input.lines() {
         for b in input.lines() {

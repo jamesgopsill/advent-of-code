@@ -1,13 +1,5 @@
 use std::collections::HashMap;
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/07.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
+use utils::solve_puzzle;
 
 const CARD_RANKS: [char; 13] = [
     'J', '2', '3', '4', '5', '6', '7', '8', '9', 'T', 'Q', 'K', 'A',
@@ -108,6 +100,7 @@ impl Bet {
     }
 }
 
+#[solve_puzzle("puzzle_data/2023/07.txt")]
 fn invoke(input: &str) -> String {
     let mut sum: u32 = 0;
     let mut bets: Vec<Bet> = vec![];

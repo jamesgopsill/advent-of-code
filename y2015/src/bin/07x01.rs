@@ -1,21 +1,11 @@
-use std::{collections::HashMap, sync::LazyLock};
-
 use regex::Regex;
-use std::fs;
-use utils::bench;
-
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2015/07.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
-type WireMap = HashMap<String, Wire>;
+use std::{collections::HashMap, sync::LazyLock};
+use utils::solve_puzzle;
 
 // TODO: cache the result for repeated looks down the wires.
 // Puzzle seems to run for a long time.
 // Caching now fails the unit test.
+#[solve_puzzle("puzzle_data/2015/07.txt")]
 fn invoke(input: &str) -> String {
     let mut wires: WireMap = HashMap::new();
     for line in input.lines() {
@@ -27,6 +17,8 @@ fn invoke(input: &str) -> String {
     let r = compute_value("a".to_string(), &mut wires);
     r.to_string()
 }
+
+type WireMap = HashMap<String, Wire>;
 
 #[derive(Debug, Clone)]
 struct Wire {

@@ -1,14 +1,7 @@
 use std::collections::HashMap;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/01.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/05.txt")]
 fn invoke(input: &str) -> String {
     let mut rules: HashMap<u32, Vec<u32>> = HashMap::new();
     let mut pages: Vec<Vec<u32>> = vec![];

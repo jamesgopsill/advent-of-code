@@ -1,12 +1,10 @@
 use regex::Regex;
 use std::fs;
-// use utils::bench;
 
 fn main() {
     let input = fs::read_to_string("puzzle_data/2016/10.txt").unwrap();
     let out = invoke(&input, 17, 61);
     println!("{out}");
-    // bench(invoke, &input);
 }
 
 fn invoke(input: &str, low_chip: u32, high_chip: u32) -> String {

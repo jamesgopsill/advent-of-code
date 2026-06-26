@@ -1,11 +1,6 @@
-use std::fs;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2017/10.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-}
-
+#[solve_puzzle("puzzle_data/2017/10.txt")]
 fn invoke(input: &str) -> String {
     let mut sparse: [u8; 256] = [0u8; 256];
     for i in 0..=255u8 {

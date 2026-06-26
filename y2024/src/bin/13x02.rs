@@ -1,20 +1,13 @@
 use ndarray::prelude::*;
 use ndarray_linalg::Solve;
 use regex::Regex;
+use utils::solve_puzzle;
 
 // Classic
 // Part 1: Brute Force It. Part 2. I know what's coming.
 // Yes Part 2. Lets use maths!
-use std::fs;
-use utils::bench;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2023/01.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/13.txt")]
 fn invoke(input: &str) -> String {
     let re = Regex::new(
 		r"Button\sA:\sX\+(\d+),\sY\+(\d+)\nButton\sB\:\sX\+(\d+),\sY\+(\d+)\nPrize:\sX=(\d+),\sY=(\d+)",

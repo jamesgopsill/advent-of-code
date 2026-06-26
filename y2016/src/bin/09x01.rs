@@ -1,14 +1,7 @@
 use itertools::Itertools;
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2016/09.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2016/09.txt")]
 fn invoke(input: &str) -> String {
     let mut decompressed_string: Vec<char> = vec![];
     let mut buffer: Vec<char> = vec![];

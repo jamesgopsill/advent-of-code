@@ -1,10 +1,6 @@
-fn main() {
-    let input = include_str!("../../../puzzle_data/2019/08.txt");
-    let out = invoke(input);
-    println!("{out}");
-    // bench(invoke, input);
-}
+use utils::solve_puzzle;
 
+#[solve_puzzle("puzzle_data/2019/09.txt")]
 fn invoke(input: &str) -> String {
     let input = input.trim();
 

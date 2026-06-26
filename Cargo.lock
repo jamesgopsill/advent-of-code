@@ -565,6 +565,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "itertools"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285"
+dependencies = [
+ "either",
+]
+
+[[package]]
 name = "js-sys"
 version = "0.3.77"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1406,6 +1415,10 @@ checksum = "b6c140620e7ffbb22c2dee59cafe6084a59b5ffc27a8859a5f0d494b5d52b6be"
 [[package]]
 name = "utils"
 version = "0.1.0"
+dependencies = [
+ "quote",
+ "syn 2.0.98",
+]
 
 [[package]]
 name = "vcpkg"
@@ -1750,7 +1763,7 @@ dependencies = [
 name = "y2015"
 version = "0.1.0"
 dependencies = [
- "itertools",
+ "itertools 0.13.0",
  "md-5",
  "regex",
  "strum",
@@ -1762,7 +1775,7 @@ dependencies = [
 name = "y2016"
 version = "0.1.0"
 dependencies = [
- "itertools",
+ "itertools 0.13.0",
  "md-5",
  "regex",
  "utils",
@@ -1772,7 +1785,7 @@ dependencies = [
 name = "y2017"
 version = "0.1.0"
 dependencies = [
- "itertools",
+ "itertools 0.13.0",
  "regex",
  "utils",
 ]
@@ -1790,7 +1803,7 @@ dependencies = [
 name = "y2019"
 version = "0.1.0"
 dependencies = [
- "itertools",
+ "itertools 0.13.0",
  "tokio",
  "utils",
 ]
@@ -1799,6 +1812,7 @@ dependencies = [
 name = "y2020"
 version = "0.1.0"
 dependencies = [
+ "regex",
  "utils",
 ]
 
@@ -1828,7 +1842,7 @@ dependencies = [
 name = "y2024"
 version = "0.1.0"
 dependencies = [
- "itertools",
+ "itertools 0.13.0",
  "ndarray",
  "ndarray-linalg",
  "rayon",
@@ -1840,6 +1854,7 @@ dependencies = [
 name = "y2025"
 version = "0.1.0"
 dependencies = [
+ "itertools 0.14.0",
  "regex",
  "utils",
 ]

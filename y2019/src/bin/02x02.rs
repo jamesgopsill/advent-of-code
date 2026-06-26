@@ -1,13 +1,6 @@
-#![allow(unused)]
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = include_str!("../../../puzzle_data/2019/02.txt");
-    let out = invoke(input);
-    println!("{out}");
-    //bench(invoke, input);
-}
-
+#[solve_puzzle("puzzle_data/2019/01.txt")]
 fn invoke(input: &str) -> String {
     let memory: Vec<usize> = input
         .split(",")

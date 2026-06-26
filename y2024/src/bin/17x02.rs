@@ -1,16 +1,7 @@
-#![allow(dead_code)]
-//use rayon::prelude::*;
 // Knowing there is a better way but lets try brute. :D
-use std::fs;
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = fs::read_to_string("puzzle_data/2024/17.txt").unwrap();
-    let out = invoke(&input);
-    println!("{out}");
-    bench(invoke, &input);
-}
-
+#[solve_puzzle("puzzle_data/2024/17.txt")]
 fn invoke(_input: &str) -> String {
     //let mut lines = input.lines();
     //let program = lines.nth(4).unwrap().split(":").last().unwrap();

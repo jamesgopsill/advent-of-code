@@ -1,12 +1,6 @@
-use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = include_str!("../../../puzzle_data/2020/02.txt");
-    let out = invoke(input);
-    println!("{out}");
-    bench(invoke, input);
-}
-
+#[solve_puzzle("puzzle_data/2020/01.txt")]
 fn invoke(input: &str) -> String {
     let lines = input.trim().lines();
     let mut valid: u32 = 0;

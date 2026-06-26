@@ -1,37 +1,27 @@
-use std::time::Instant;
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, ItemFn, LitStr};
 
-pub fn bench_val(f: fn(&str, u64) -> String, p: &str, v: u64) {
-    let mut trials: Vec<u128> = vec![];
-    for i in 0..100 {
-        if i % 10 == 0 {
-            println!("{i}");
+#[proc_macro_attribute]
+pub fn solve_puzzle(attr: TokenStream, item: TokenStream) -> TokenStream {
+    let path_lit = parse_macro_input!(attr as LitStr);
+    let path_value = path_lit.value(); // This is the actual String
+
+    // Parse the function itself
+    let input_fn = parse_macro_input!(item as ItemFn);
+    let input_name = &input_fn.sig.ident;
+
+    let expanded = quote! {
+        // Add the main function
+        fn main() {
+            let input = std::fs::read_to_string(#path_value).unwrap();
+            let result = #input_name(&input);
+            println!("Result: {result}");
         }
-        let now = Instant::now();
-        f(p, v);
-        let us = now.elapsed().as_micros();
-        trials.push(us)
-    }
-    println!("Mean: {}", mean(&trials));
-    println!("Max: {:?}", trials.iter().max().unwrap());
-    println!("Min: {:?}", trials.iter().min().unwrap());
-}
 
-pub fn bench(f: fn(&str) -> String, p: &str) {
-    let mut trials: Vec<u128> = vec![];
-    for i in 0..100 {
-        if i % 10 == 0 {
-            println!("{i}");
-        }
-        let now = Instant::now();
-        f(p);
-        let us = now.elapsed().as_micros();
-        trials.push(us)
-    }
-    println!("Mean: {}", mean(&trials));
-    println!("Max: {:?}", trials.iter().max().unwrap());
-    println!("Min: {:?}", trials.iter().min().unwrap());
-}
+        // Keep the original function
+        #input_fn
+    };
 
-fn mean(numbers: &[u128]) -> u128 {
-    numbers.iter().sum::<u128>() / numbers.len() as u128
+    TokenStream::from(expanded)
 }

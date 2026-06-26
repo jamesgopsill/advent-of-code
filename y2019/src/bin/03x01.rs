@@ -1,13 +1,7 @@
 use std::collections::HashMap;
-//use utils::bench;
+use utils::solve_puzzle;
 
-fn main() {
-    let input = include_str!("../../../puzzle_data/2019/03.txt");
-    let out = invoke(input);
-    println!("{out}");
-    //bench(invoke, input);
-}
-
+#[solve_puzzle("puzzle_data/2019/03.txt")]
 fn invoke(input: &str) -> String {
     let mut grid: HashMap<(i64, i64), [bool; 2]> = HashMap::new();
 
