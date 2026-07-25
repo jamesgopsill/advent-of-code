@@ -1,0 +1,2 @@
+[build]
+target-dir = "/dev/shm/rust/target"
